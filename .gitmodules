@@ -1,0 +1,12 @@
+[submodule "libs/fontforge"]
+	path = libs/fontforge
+	url = https://github.com/fontforge/fontforge.git
+[submodule "libs/fonttools"]
+	path = libs/fonttools
+	url = https://github.com/fonttools/fonttools.git
+[submodule "libs/msdfgen"]
+	path = libs/msdfgen
+	url = https://github.com/Chlumsky/msdfgen.git
+[submodule "libs/libraqm"]
+	path = libs/libraqm
+	url = https://github.com/HOST-Oman/libraqm.git
