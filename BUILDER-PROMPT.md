@@ -41,3 +41,25 @@ family, under the same pattern as blib and btk.
 6. **Stabilization gate.** Combining work in this repo follows the gate
    Robert set Dec 18: library/tooling (btk/blib) and language (blang)
    stabilize first.
+
+---
+
+## Build instructions — added Dec 18, 2026 (documentation only; no build run)
+## Toolchain
+fonttools is Python (pip/venv); FontForge is CMake (heavy GUI dependencies — provision GTK and friends, or build its headless components); msdfgen is CMake; libraqm is Meson and links FreeType + HarfBuzz + FriBidi — the first two come from bobgfx's pins, cross-referenced, never duplicated here.
+
+## Build order (against the pinned references)
+1. `libs/fonttools` (venv install — it is also the inspection tool for everything else). 2. `libs/msdfgen` (CMake, against system FreeType). 3. `libs/libraqm` (Meson, against bobgfx's FreeType/HarfBuzz builds). 4. `libs/fontforge` last (CMake; the full app, in a VM or with GUI deps provisioned).
+
+## Entry points
+fonttools: `pip install .` in a venv. msdfgen: `cmake -S . -B build && cmake --build build`. libraqm: `meson setup build && ninja -C build`. FontForge: its CMake flow.
+
+## Verification a builder runs first
+1. Pin audit against .gitmodules and registry §8. 2. Each project's own tests green (fonttools' pytest suite is extensive — run it). 3. Round-trip a real font: load with fonttools, subset it, regenerate an SDF atlas with msdfgen, and render a shaped sample through libraqm — artefacts inspected, not just produced.
+
+**Standing constraints on any future build:** the pinned references are
+read-only inputs — never edit inside a submodule; all combined code lands in
+this repo's own tree. Licences are load-bearing: record provenance per
+component before absorbing anything. Any failure stops and is reported;
+nothing is claimed built on the strength of a command merely having run —
+verification output is the evidence.
